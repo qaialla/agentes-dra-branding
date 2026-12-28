@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard de Agentes — Doutora Branding USA</title>
+<meta name="description" content="Painel visual do sistema de agentes de IA da Doutora Branding focado em captar brasileiros que moram nos EUA: house cleaning, construção e estética.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#22030c;--bg2:#340614;--wine:#4d0a1c;--gold:#c9a24b;--gold2:#e8c87a;--gold3:#f3d58b;--cream:#faf3e6;--muted:#d8c3b4;--line:rgba(201,162,75,.35);--card:rgba(255,246,230,.055);--card2:rgba(255,246,230,.09);--ok:#7fd6a4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;color:var(--cream);line-height:1.55;background:radial-gradient(1100px 520px at 85% -80px,rgba(201,162,75,.22),transparent 60%),radial-gradient(900px 600px at -10% 30%,rgba(100,18,42,.55),transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg) 42%,#1a0208)}
+a{color:var(--gold2)}img{max-width:100%}figure{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.08;margin:0}
+h2{font-size:clamp(30px,4.6vw,46px)}h2 em{color:var(--gold2)}
+.sub{color:var(--muted);max-width:68ch;margin:12px 0 0}
+section{padding:56px 0 8px;scroll-margin-top:84px}
+nav{position:sticky;top:0;z-index:20;background:rgba(34,3,12,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:14px;padding:10px 0}
+.nav-in img{width:42px;height:42px;object-fit:contain;margin-left:4px}
+.brand{font-family:"Playfair Display",serif;letter-spacing:.14em;font-size:15px;line-height:1.25}
+.brand small{display:block;font-family:Manrope,sans-serif;letter-spacing:.42em;font-size:10px;color:var(--gold2);font-weight:700}
+.nav-links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.nav-links a{color:var(--cream);text-decoration:none;font-size:14px;font-weight:600;padding:10px 12px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+.nav-links a:hover{background:var(--card2);color:var(--gold3)}
+.hero{padding:54px 0 10px;display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:center}
+.kicker{letter-spacing:.34em;font-size:11px;font-weight:800;color:var(--gold2);text-transform:uppercase}
+.hero h1{font-size:clamp(42px,7vw,76px);font-weight:800;margin:14px 0 0}.hero h1 em{color:var(--gold2)}
+.lead{font-size:clamp(17px,2.2vw,20px);color:var(--muted);max-width:56ch}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:13px 22px;border-radius:999px;font-weight:800;text-decoration:none;font-size:15px}
+.btn-gold{background:linear-gradient(135deg,var(--gold3),var(--gold));color:#38060f;box-shadow:0 10px 30px rgba(201,162,75,.35)}
+.btn-ghost{border:1px solid var(--line);color:var(--cream);background:var(--card)}
+.hero-photo{position:relative}
+.hero-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:26px;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.hero-photo figcaption{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(34,3,12,.86);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;padding:12px 16px;font-size:14px}
+.hero-photo figcaption b{font-family:"Playfair Display",serif;font-size:18px}
+.hero-photo figcaption span{display:block;color:var(--gold2);font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;margin-top:2px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:40px 0 6px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.stat b{font-family:"Playfair Display",serif;font-size:40px;color:var(--gold2);display:block;line-height:1}
+.stat span{color:var(--muted);font-size:14px;font-weight:600}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:26px 0 18px}
+.chip{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--cream);border-radius:999px;padding:11px 18px;min-height:44px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--gold3),var(--gold));color:#38060f;border-color:transparent}
+.search{margin-left:auto;flex:1 1 220px;max-width:340px}
+.search input{width:100%;min-height:48px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.28);color:var(--cream);padding:12px 18px;font:inherit;font-size:15px}
+.search input::placeholder{color:#b99c8a}
+.count{color:var(--muted);font-size:14px;font-weight:600;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.agent{background:linear-gradient(165deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.agent.master{grid-column:span 3;background:linear-gradient(120deg,rgba(100,18,42,.85),rgba(201,162,75,.16));flex-direction:row;align-items:center;gap:24px}
+.agent.master img{width:96px;height:96px;object-fit:contain;flex:none}
+.agent .num{font-family:"Playfair Display",serif;font-size:15px;color:var(--gold2);letter-spacing:.2em;font-weight:700;margin:0}
+.agent h3{font-size:23px}.agent p{margin:0;color:var(--muted);font-size:15px}
+.agent .desc{flex:1}
+.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tag{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold3);border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+.file{font-size:12px;color:#b99c8a;font-family:ui-monospace,Menlo,monospace;word-break:break-all}
+.open{font-weight:800;text-decoration:none;font-size:14px;padding:8px 0;min-height:36px;display:inline-flex;align-items:center}
+.empty{border:1px dashed var(--line);border-radius:20px;padding:28px;text-align:center;color:var(--muted)}
+.flow{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;margin-top:28px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 16px}
+.step b.n{font-family:"Playfair Display",serif;font-size:30px;color:var(--gold2);display:block}
+.step h3{font-size:18px;margin:6px 0}.step p{margin:0;color:var(--muted);font-size:13.5px}
+.step .who{margin-top:10px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold3)}
+.niches{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.niche{border:1px solid var(--line);border-radius:24px;padding:26px;background:linear-gradient(170deg,rgba(100,18,42,.55),var(--card))}
+.niche .ico{font-size:30px}.niche h3{font-size:26px;margin:10px 0 4px}
+.niche .en{color:var(--gold2);font-weight:800;letter-spacing:.16em;font-size:11px;text-transform:uppercase;margin:0}
+.niche p{color:var(--muted);font-size:15px}
+.niche ul{margin:14px 0 0;padding:0;list-style:none}
+.niche li{padding:8px 0;border-top:1px solid rgba(201,162,75,.18);font-size:14.5px}
+.niche li::before{content:"✦ ";color:var(--gold2)}
+.skills{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.skill{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px 18px;font-weight:700;font-size:15px}
+.skill small{display:block;color:var(--muted);font-weight:500;font-size:13px;margin-top:2px}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.service{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.service h3{font-size:22px;margin-bottom:8px}.service p{margin:0;color:var(--muted);font-size:15px}
+.status{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px}
+.panel h3{font-size:24px;margin-bottom:14px}
+.row{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-top:1px solid rgba(201,162,75,.18)}
+.row:first-of-type{border-top:0}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--ok);flex:none;margin-top:7px;box-shadow:0 0 12px rgba(127,214,164,.7)}
+.dot.wait{background:var(--gold2);box-shadow:0 0 12px rgba(232,200,122,.7)}
+.row b{display:block}.row span{color:var(--muted);font-size:14px}.row a{word-break:break-all;font-size:14px}
+ol.path{margin:0;padding-left:22px;color:var(--muted)}ol.path li{padding:6px 0}
+ol.path code{color:var(--gold3);font-size:13.5px;word-break:break-all}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.rule{border:1px solid var(--line);border-radius:20px;padding:20px;background:rgba(0,0,0,.22)}
+.rule b{color:var(--gold2);display:block;margin-bottom:6px;font-size:15px}
+.rule p{margin:0;color:var(--muted);font-size:14px}
+footer{margin-top:70px;border-top:1px solid var(--line);padding:36px 0 calc(36px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));text-align:center}
+footer img{width:64px;height:64px;object-fit:contain}
+footer .sig{font-family:"Playfair Display",serif;font-size:22px;letter-spacing:.1em;margin-top:10px;color:var(--cream)}
+footer p{color:var(--muted);font-size:14px;margin:6px auto 0;max-width:56ch}
+@media (max-width:980px){.grid,.niches,.services{grid-template-columns:repeat(2,1fr)}.agent.master{grid-column:span 2}.flow{grid-template-columns:repeat(4,1fr)}.rules{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:680px){.hero{grid-template-columns:1fr;padding-top:34px}.hero-photo img{aspect-ratio:16/11}.grid,.niches,.services,.status{grid-template-columns:1fr}.agent.master{grid-column:span 1;flex-direction:column;align-items:flex-start}.flow{grid-template-columns:repeat(2,1fr)}.search{margin-left:0;max-width:none;flex-basis:100%}.nav-in{flex-wrap:wrap;row-gap:2px}.nav-links{margin-left:0;width:100%;justify-content:space-between}.nav-links a{padding:10px 6px;font-size:13px}.brand{font-size:14px}.brand small{letter-spacing:.3em}section{padding-top:44px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap nav-in">
+<img src="assets/db-monogram.png" alt="Monograma DB da Doutora Branding">
+<div class="brand">DOUTORA BRANDING<small>USA · AGENTES</small></div>
+<div class="nav-links"><a href="#agentes">Agentes</a><a href="#fluxo">Fluxo</a><a href="#nichos">Nichos</a><a href="#skills">Skills</a><a href="#servicos">Serviços</a><a href="#github">GitHub</a></div>
+</div></nav>
+
+<main class="wrap">
+<header class="hero">
+<div>
+<p class="kicker">Sistema de agentes de IA · Focado na gringa</p>
+<h1>Uma equipe de IA para captar <em>brasileiros nos EUA</em>.</h1>
+<p class="lead">O painel da Doutora Branding para enxergar o sistema inteiro numa tela só: quem caça o cliente, quem escreve, quem aprova, quem fecha e quem instala — para house cleaning, construção e estética, com empresas americanas como segundo público.</p>
+<div class="hero-cta">
+<a class="btn btn-gold" href="#agentes">Ver os 15 agentes</a>
+<a class="btn btn-ghost" href="https://qaialla.github.io/dra-branding-usa/" target="_blank" rel="noopener">Página pública USA ↗</a>
+</div>
+</div>
+<figure class="hero-photo">
+<img src="assets/qaialla-pereira.jpg" alt="Qaialla Pereira, fundadora da Doutora Branding">
+<figcaption><b>Qaialla Pereira</b><span>Fundadora · Doutora Branding</span></figcaption>
+</figure>
+</header>
+
+<div class="stats" aria-label="Resumo do sistema">
+<div class="stat"><b>15</b><span>agentes especializados + o Agente Mestre que orquestra tudo</span></div>
+<div class="stat"><b>11</b><span>skills criadas para cada tarefa (confirmação no GitHub pendente)</span></div>
+<div class="stat"><b>3</b><span>nichos principais: house cleaning, construção e estética</span></div>
+<div class="stat"><b>1</b><span>foco: brasileiros que moram nos EUA e têm negócio lá</span></div>
+</div>
+
+<section id="agentes">
+<h2>Os agentes, <em>um por um</em></h2>
+<p class="sub">Cada agente tem uma missão e uma fase do caminho. Filtre por fase ou busque pelo nome para achar quem faz o quê.</p>
+<div class="toolbar" role="group" aria-label="Filtrar agentes por fase">
+<button class="chip" data-filter="todos" aria-pressed="true">Todos</button>
+<button class="chip" data-filter="captar" aria-pressed="false">Captar</button>
+<button class="chip" data-filter="vender" aria-pressed="false">Vender</button>
+<button class="chip" data-filter="entregar" aria-pressed="false">Entregar</button>
+<button class="chip" data-filter="conteudo" aria-pressed="false">Conteúdo</button>
+<label class="search"><input id="busca" type="search" placeholder="Buscar agente… ex.: vídeo, contrato, Google" aria-label="Buscar agente"></label>
+</div>
+<p class="count" id="contagem" aria-live="polite"></p>
+<div class="grid" id="grade"></div>
+<p class="empty" id="vazio" hidden>Nenhum agente com esse nome nessa fase. Limpe a busca ou escolha outra fase.</p>
+</section>
+
+<section id="fluxo">
+<h2>Como o cliente <em>anda pelo sistema</em></h2>
+<p class="sub">Do primeiro contato ao agente de IA instalado no negócio dele. Nada sai sem a sua aprovação do item exato.</p>
+<div class="flow">
+<div class="step"><b class="n">1</b><h3>Caçar</h3><p>Negócios brasileiros nos EUA por segmento e cidade, com contato público e fonte.</p><p class="who">Agente 01</p></div>
+<div class="step"><b class="n">2</b><h3>Analisar</h3><p>Como o cliente americano daquele nicho busca, compara reviews e pede estimate.</p><p class="who">Agente 02</p></div>
+<div class="step"><b class="n">3</b><h3>Escrever</h3><p>SMS, e-mail e DM curtos em PT/EN, com convite para o diagnóstico gratuito.</p><p class="who">Agentes 03 · 14</p></div>
+<div class="step"><b class="n">4</b><h3>Aprovar e enviar</h3><p>Envio um a um, só após você aprovar texto e destino. Sem spam.</p><p class="who">Agente 04</p></div>
+<div class="step"><b class="n">5</b><h3>Reunir</h3><p>Reunião de 10 a 15 min treinada, com objeções ensaiadas e diagnóstico em 7 pontos.</p><p class="who">Agentes 05 · 15</p></div>
+<div class="step"><b class="n">6</b><h3>Propor e fechar</h3><p>Proposta de uma página, contrato claro e cobrança educada em dólar.</p><p class="who">Agentes 06 · 12</p></div>
+<div class="step"><b class="n">7</b><h3>Instalar e acompanhar</h3><p>Site, Google, Instagram, tráfego e agente de IA instalado no cliente.</p><p class="who">Agentes 07–11</p></div>
+</div>
+</section>
+
+<section id="nichos">
+<h2>Os três nichos <em>da gringa</em></h2>
+<p class="sub">Brasileiros donos de negócio nos Estados Unidos são o público principal. Outros serviços locais também entram.</p>
+<div class="niches">
+<article class="niche"><div class="ico" aria-hidden="true">🏠</div><p class="en">House Cleaning</p><h3>Limpeza residencial</h3><p>O americano escolhe por confiança: reviews, fotos de antes e depois e resposta rápida no SMS.</p><ul><li>Google com reviews e fotos reais</li><li>Estimate rápido por SMS/WhatsApp</li><li>Reels de antes/depois que provam capricho</li><li>Agente de IA para não perder pedido</li></ul></article>
+<article class="niche"><div class="ico" aria-hidden="true">🔨</div><p class="en">Construction · Remodeling</p><h3>Construção e reforma</h3><p>Obra se vende com processo visível: portfólio por cidade, prazo claro e prova de trabalho entregue.</p><ul><li>Site de estimate por serviço e cidade</li><li>Portfólio de obras com reviews</li><li>Vídeo de processo e bastidor da obra</li><li>Follow-up automático de orçamento</li></ul></article>
+<article class="niche"><div class="ico" aria-hidden="true">💄</div><p class="en">Beauty · Estética</p><h3>Estética e beleza</h3><p>Transformação enche agenda: Instagram forte, prova visual e lembrete que evita falta.</p><ul><li>Instagram com transformação e agenda</li><li>Google para “near me” com fotos</li><li>Lembrete e reativação de clientes</li><li>Conteúdo que vira pedido de horário</li></ul></article>
+</div>
+</section>
+
+<section id="skills">
+<h2>Skills: <em>o atalho de cada tarefa</em></h2>
+<p class="sub">11 skills reescritas para a Doutora Branding. O Agente 13 escolhe e ativa a skill certa para cada pedido.</p>
+<div class="skills" id="skills-lista"></div>
+</section>
+
+<section id="servicos">
+<h2>O que o sistema <em>vende e entrega</em></h2>
+<p class="sub">Presença que o americano confia e velocidade para responder quem pede estimate. Sem valores nesta página: preço só em proposta aprovada por você.</p>
+<div class="services">
+<article class="service"><h3>Site de estimate</h3><p>Páginas por serviço e cidade, portfólio, FAQ e botão de ligar, SMS e WhatsApp — em inglês para o cliente e português para o dono.</p></article>
+<article class="service"><h3>Google Business Profile</h3><p>Perfil completo para aparecer no “near me”: fotos, reviews, serviços e resposta rápida a quem procura.</p></article>
+<article class="service"><h3>Instagram gerenciado</h3><p>Calendário, Reels e prova visual por nicho: antes/depois, obra em andamento, transformação.</p></article>
+<article class="service"><h3>Tráfego pago</h3><p>Campanhas por bairro e serviço, mirando quem está pronto para pedir orçamento.</p></article>
+<article class="service"><h3>Agentes de IA instalados</h3><p>Atendimento, qualificação de estimate, follow-up, lembrete e reativação — entregues e instalados no cliente, com aprovação humana.</p></article>
+<article class="service"><h3>Vídeo e loja</h3><p>Edição de Reels que gera pedido e, quando faz sentido, Shopify para vender produto ou serviço.</p></article>
+</div>
+</section>
+
+<section id="github">
+<h2>Status no <em>GitHub</em></h2>
+<p class="sub">Onde cada peça mora e o caminho para este dashboard virar link público quando você aprovar.</p>
+<div class="status">
+<div class="panel"><h3>Onde está tudo</h3>
+<div class="row"><span class="dot"></span><div><b>Sistema de agentes publicado</b><span>15 agentes, guias, modelos e prompts na pasta do sistema novo. As 11 skills existem no pacote; a confirmação delas na pasta publicada ainda está pendente.</span><br><a href="https://github.com/qaialla/agentes-dra-branding/tree/main/agentes-gringa-novo" target="_blank" rel="noopener">github.com/qaialla/agentes-dra-branding · agentes-gringa-novo ↗</a></div></div>
+<div class="row"><span class="dot"></span><div><b>Página pública Doutora Branding USA</b><span>A vitrine em inglês para o cliente nos Estados Unidos.</span><br><a href="https://qaialla.github.io/dra-branding-usa/" target="_blank" rel="noopener">qaialla.github.io/dra-branding-usa ↗</a></div></div>
+<div class="row"><span class="dot wait"></span><div><b>Este dashboard</b><span>Um HTML com links relativos + pasta assets/ ao lado, pronto para GitHub Pages. Publicação só após a sua aprovação.</span></div></div>
+</div>
+<div class="panel"><h3>Para publicar o dashboard</h3>
+<ol class="path">
+<li>Subir <code>dashboard.html</code> (com a pasta <code>assets/</code> ao lado) para o repositório <code>agentes-dra-branding</code>, na pasta <code>agentes-gringa-novo/</code>.</li>
+<li>No GitHub: <b>Settings → Pages</b>, fonte na branch <code>main</code>.</li>
+<li>O link nasce em <code>qaialla.github.io/agentes-dra-branding/agentes-gringa-novo/dashboard.html</code>.</li>
+<li>Os links internos são relativos, então o arquivo funciona igual no computador e no GitHub Pages.</li>
+</ol></div>
+</div>
+<div class="rules">
+<div class="rule"><b>Aprovação humana</b><p>Nada é enviado, publicado ou cobrado sem você aprovar o item exato.</p></div>
+<div class="rule"><b>Sem promessa</b><p>Nenhum agente promete resultado, cliente ou posição no Google.</p></div>
+<div class="rule"><b>Contato com fonte</b><p>Só contato comercial público e verificável. Telefone nunca inventado.</p></div>
+<div class="rule"><b>Sem valor público</b><p>Preço só dentro de proposta interna aprovada por você.</p></div>
+</div>
+</section>
+</main>
+
+<footer>
+<img src="assets/db-seal.png" alt="Selo Doutora Branding">
+<p class="sig">Qaialla Pereira</p>
+<p>Doutora Branding USA — sistema de agentes para brasileiros que constroem negócio nos Estados Unidos.</p>
+</footer>
+
+<script>
+var REPO="https://github.com/qaialla/agentes-dra-branding/tree/main/agentes-gringa-novo";
+var AGENTES=[
+{n:"00",nome:"Agente Mestre",fase:"captar",rotulo:"Orquestra tudo",master:true,desc:"Comanda o sistema inteiro: caça, analisa, escreve, aprova, envia, reúne, propõe, instala e acompanha. Você informa segmento, cidade e objetivo; ele escolhe quem entra em cena.",file:"agentes/00-agente-mestre.md"},
+{n:"01",nome:"Caçador de Negócios USA",fase:"captar",rotulo:"Captar",desc:"Encontra brasileiros e empresas americanas por segmento e cidade, com contato público, fonte, reviews e sinal de oportunidade. Rodadas de 10 verificados.",file:"agentes/01-cacador-de-negocios-usa.md"},
+{n:"02",nome:"Comportamento Americano",fase:"captar",rotulo:"Captar",desc:"Explica como o cliente americano busca e decide: Google “near me”, reviews, SMS, estimate rápido e confiança. Vira ângulo de abordagem.",file:"agentes/02-comportamento-americano.md"},
+{n:"03",nome:"Redator de Mensagens EN/PT",fase:"captar",rotulo:"Captar",desc:"SMS, e-mail e DM curtos em inglês e português, com convite para o diagnóstico gratuito e follow-up em 2 e 5 dias. Sem spam.",file:"agentes/03-redator-mensagens-en-pt.md"},
+{n:"04",nome:"Carteiro com Aprovação",fase:"captar",rotulo:"Captar",desc:"Envia um a um, no máximo 10 por dia, só após você aprovar texto e destino. Quem disse não, nunca mais recebe.",file:"agentes/04-carteiro-aprovacao.md"},
+{n:"05",nome:"Treinador de Reunião em Inglês",fase:"vender",rotulo:"Vender",desc:"Prepara a reunião de 10 a 15 minutos em inglês simples, com pronúncia guiada e treino das objeções: preço, já tenho site, vou pensar.",file:"agentes/05-treinador-reuniao-ingles.md"},
+{n:"06",nome:"Proposta e Cobrança em Dólar",fase:"vender",rotulo:"Vender",desc:"Proposta de uma página sem valor inventado e cobrança educada em 3, 7 e 15 dias, sem ameaça.",file:"agentes/06-proposta-cobranca-dolar.md"},
+{n:"07",nome:"Instalador de Agentes de IA",fase:"entregar",rotulo:"Entregar",desc:"Desenha, entrega e instala o agente de IA no cliente: atendimento, qualificação, follow-up e lembrete, com limites e testes.",file:"agentes/07-instalador-agentes-ia.md"},
+{n:"08",nome:"Conteúdo e Vídeo Instagram",fase:"conteudo",rotulo:"Conteúdo",desc:"Calendário, roteiros de Reels e prova visual por nicho: antes/depois, obra e transformação que geram pedido.",file:"agentes/08-conteudo-video-instagram.md"},
+{n:"09",nome:"Google, Site e Tráfego Pago",fase:"entregar",rotulo:"Entregar",desc:"Google Business Profile, site de estimate, páginas por cidade, reviews e campanhas por bairro. Velocidade de resposta em primeiro lugar.",file:"agentes/09-google-site-trafego.md"},
+{n:"10",nome:"Editor de Vídeo e Reels",fase:"conteudo",rotulo:"Conteúdo",desc:"Transforma vídeo bruto em Reel que gera estimate: gancho nos 2 primeiros segundos, legenda EN/PT e chamada para SMS/WhatsApp.",file:"agentes/10-editor-video-reels.md"},
+{n:"11",nome:"Shopify, Site e Portfólio",fase:"entregar",rotulo:"Entregar",desc:"Presença que o americano confia: site, portfólio, FAQ, botões de contato e Shopify quando o negócio pede loja.",file:"agentes/11-shopify-site-portfolio.md"},
+{n:"12",nome:"Contrato e Fechamento",fase:"vender",rotulo:"Vender",desc:"Transforma proposta aprovada em contrato claro: escopo, prazo, pagamento em dólar, revisões e assinatura. Sem inventar dado.",file:"agentes/12-contrato-e-fechamento.md"},
+{n:"13",nome:"Ativação de Skills",fase:"entregar",rotulo:"Entregar",desc:"Escolhe o agente e a skill certos para cada tarefa, carrega o contexto da marca e confere a qualidade antes de entregar.",file:"agentes/13-ativacao-skills.md"},
+{n:"14",nome:"Copy, Brand e Social",fase:"conteudo",rotulo:"Conteúdo",desc:"Texto que vende sem exagero, identidade consistente e social que prova: headline, anúncio, carrossel e legenda.",file:"agentes/14-copy-brand-social.md"},
+{n:"15",nome:"Diagnóstico e Onboarding",fase:"vender",rotulo:"Vender",desc:"Diagnóstico gratuito em 7 pontos que vira venda: 3 vazamentos de cliente, plano de 30 dias e começo sem travar.",file:"agentes/15-diagnostico-e-onboarding.md"}
+];
+var SKILLS=[["Caçador de Negócios","achar cliente por cidade e nicho"],["Redator de Mensagens","SMS, e-mail e DM EN/PT"],["Carteiro","envio um a um com aprovação"],["Treinador de Reunião","inglês simples e objeções"],["Proposta e Cobrança","uma página, dólar, sem ameaça"],["Contrato e Fechamento","escopo claro e assinatura"],["Instalador de IA","agente entregue no cliente"],["Edição de Vídeo","Reels que geram estimate"],["Shopify e Site","presença que gera confiança"],["Copy, Brand e Social","texto, marca e calendário"],["Diagnóstico e Onboarding","7 pontos e plano de 30 dias"]];
+var grade=document.getElementById("grade"),contagem=document.getElementById("contagem"),vazio=document.getElementById("vazio");
+var filtro="todos",busca="";
+function normaliza(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+function render(){
+ var termo=normaliza(busca.trim());
+ var visiveis=AGENTES.filter(function(a){
+  var faseOk=filtro==="todos"||a.fase===filtro||a.master;
+  var buscaOk=!termo||normaliza(a.nome+" "+a.desc+" "+a.rotulo).indexOf(termo)>-1;
+  return faseOk&&buscaOk;
+ });
+ grade.innerHTML=visiveis.map(function(a){
+  return '<article class="agent'+(a.master?" master":"")+'">'
+  +(a.master?'<img src="assets/db-monogram.png" alt="Monograma DB da Doutora Branding"><div>':"")
+  +'<p class="num">AGENTE '+a.n+'</p><h3>'+a.nome+'</h3><p class="desc">'+a.desc+'</p>'
+  +'<div class="meta"><span class="tag">'+a.rotulo+'</span><span class="file">'+a.file+'</span></div>'
+  +'<a class="open" href="'+REPO+'" target="_blank" rel="noopener">Abrir no GitHub ↗</a>'
+  +(a.master?"</div>":"")+"</article>";
+ }).join("");
+ vazio.hidden=visiveis.length>0;
+ contagem.textContent=visiveis.length===AGENTES.length?"Mostrando o Agente Mestre + os 15 especializados.":"Mostrando "+visiveis.length+" de "+AGENTES.length+" agentes.";
+}
+render();
+document.querySelectorAll("[data-filter]").forEach(function(btn){
+ btn.addEventListener("click",function(){
+  filtro=btn.getAttribute("data-filter");
+  document.querySelectorAll("[data-filter]").forEach(function(b){b.setAttribute("aria-pressed",b===btn?"true":"false");});
+  render();
+ });
+});
+document.getElementById("busca").addEventListener("input",function(e){busca=e.target.value;render();});
+document.getElementById("skills-lista").innerHTML=SKILLS.map(function(s){return '<div class="skill">'+s[0]+"<small>"+s[1]+"</small></div>";}).join("");
+</script>
+</body>
+</html>
